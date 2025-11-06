@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import 'screens/jogo_jokenpo_screen.dart'; // Importa a nossa nova tela
+import 'screens/jogo_jokenpo_screen.dart';
 
 void main() {
   runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(

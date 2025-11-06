@@ -4,15 +4,18 @@ import 'dart:math';
 import '../widgets/jogada_button.dart';
 
 class JogoJokenpoScreen extends StatefulWidget {
+  const JogoJokenpoScreen({super.key});
+
   @override
+  // ignore: library_private_types_in_public_api
   _JogoJokenpoScreenState createState() => _JogoJokenpoScreenState();
 }
 
 class _JogoJokenpoScreenState extends State<JogoJokenpoScreen> {
 
-  static const int PEDRA = 0;
-  static const int PAPEL = 1;
-  static const int TESOURA = 2;
+  static const int pedra = 0;
+  static const int papel = 1;
+  static const int tesoura = 2;
 
   int _pontosUsuario = 0;
   int _pontosApp = 0;
@@ -22,18 +25,18 @@ class _JogoJokenpoScreenState extends State<JogoJokenpoScreen> {
 
   IconData _getIconeParaJogada(int jogada) {
     switch (jogada) {
-      case PEDRA:
+      case pedra:
         return Icons.radio_button_checked;
-      case PAPEL:
+      case papel:
         return Icons.handshake;
-      case TESOURA:
+      case tesoura:
         return Icons.content_cut;
       default:
         return Icons.question_mark;
     }
   }
   
-  
+  // Função para resetar o placar
   void _resetarPlacar() {
     setState(() {
       _pontosUsuario = 0;
@@ -44,6 +47,7 @@ class _JogoJokenpoScreenState extends State<JogoJokenpoScreen> {
     });
   }
 
+  // Função para realizar jogada
   void _jogar(int jogadaUsuario) {
     final int jogadaApp = Random().nextInt(3);
 
@@ -57,9 +61,9 @@ class _JogoJokenpoScreenState extends State<JogoJokenpoScreen> {
       novoTextoResultado = "Empate!";
       novaCorResultado = Colors.grey;
     } else if (
-        (jogadaUsuario == PEDRA && jogadaApp == TESOURA) ||
-        (jogadaUsuario == PAPEL && jogadaApp == PEDRA) ||
-        (jogadaUsuario == TESOURA && jogadaApp == PAPEL)
+        (jogadaUsuario == pedra && jogadaApp == tesoura) ||
+        (jogadaUsuario == papel && jogadaApp == pedra) ||
+        (jogadaUsuario == tesoura && jogadaApp == papel)
       ) {
       novoTextoResultado = "Você Venceu!";
       novaCorResultado = Colors.green;
@@ -79,6 +83,7 @@ class _JogoJokenpoScreenState extends State<JogoJokenpoScreen> {
     });
   }
 
+  // Construindo a tela
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -88,7 +93,7 @@ class _JogoJokenpoScreenState extends State<JogoJokenpoScreen> {
           children: [
             Icon(Icons.gamepad_outlined),
             SizedBox(width: 10),
-            Text("Jogo Jo-Ken-Pô"),
+            Text("Jogo Jo-Ken-Pô")
           ],
         ),
         centerTitle: true,
@@ -98,6 +103,7 @@ class _JogoJokenpoScreenState extends State<JogoJokenpoScreen> {
             icon: Icon(Icons.refresh),
             onPressed: _resetarPlacar,
             tooltip: 'Resetar Placar',
+            color: Colors.black54,
           ),
         ],
       ),
@@ -125,6 +131,7 @@ class _JogoJokenpoScreenState extends State<JogoJokenpoScreen> {
     );
   }
 
+  // Placar
   Widget _buildPlacar() {
     return Column(
       children: [
@@ -145,7 +152,7 @@ class _JogoJokenpoScreenState extends State<JogoJokenpoScreen> {
     );
   }
 
-  
+  // Resultado da jogada
   Widget _buildAreaResultado() {
     return Column(
       children: [
@@ -172,7 +179,7 @@ class _JogoJokenpoScreenState extends State<JogoJokenpoScreen> {
     );
   }
 
-
+  // Jogada do usuário
   Widget _buildAreaAcao() {
     return Column(
       children: [
@@ -187,19 +194,19 @@ class _JogoJokenpoScreenState extends State<JogoJokenpoScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             JogadaButton(
-              onTap: () => _jogar(PEDRA), 
+              onTap: () => _jogar(pedra), 
               icon: Icons.radio_button_checked,
-              label: "Pedra",
+              label: "pedra",
             ),
             JogadaButton(
-              onTap: () => _jogar(PAPEL), 
+              onTap: () => _jogar(papel), 
               icon: Icons.handshake,
-              label: "Papel",
+              label: "papel",
             ),
             JogadaButton(
-              onTap: () => _jogar(TESOURA),
+              onTap: () => _jogar(tesoura),
               icon: Icons.content_cut,
-              label: "Tesoura",
+              label: "tesoura",
             ),
           ],
         ),

@@ -6,13 +6,13 @@ class JogadaButton extends StatelessWidget {
   final IconData icon;     
   final String label;      
 
-
+  // Botão para realizar jogada
   const JogadaButton({
-    Key? key,
+    super.key,
     required this.onTap,
     required this.icon,
     required this.label,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
